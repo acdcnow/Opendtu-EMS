@@ -160,7 +160,7 @@ way to apply it (action `opendtu_ems.install_bundle`, the current file is kept a
 
 The header block *"1) ENTITY IDS - EDIT HERE ONLY"* documents every entity the package
 reads. If a name differs, change it **everywhere** it appears (Search & Replace over the
-file, e.g. `sensor.shelly3mpro_total_active_power`).
+file, e.g. `sensor.shelly_3em_pro_leistung`).
 
 ### 3.2 Inverter capacities
 

@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-31
+
+### Fixed
+
+- **Default Shelly 3EM Pro grid meter entity id updated.** The package's primary
+  grid meter is now `sensor.shelly_3em_pro_leistung` (the name the Shelly
+  integration currently gives it) instead of
+  `sensor.shelly3mpro_total_active_power`. With the old id gone,
+  `sensor.ems_grid_power` silently fell back to the Victron backup meter
+  (`source: victron`) and the two `numeric_state` triggers of
+  `automation.opendtu_ems_loop` could never fire. The `EMS grid power` template
+  (availability, `source`/`shelly` attributes, state), both loop triggers, the
+  bundled copy, the test constant and the docs example use the current id.
+
 ## [1.9.0] - 2026-10-11
 
 ### Fixed

@@ -35,7 +35,7 @@ TOLERANCE = 0.15
 REF = dt.datetime(2026, 9, 19, 12, 0, 0, tzinfo=dt.timezone.utc)
 MISSING = {"unknown", "unavailable", "none", ""}
 
-S = "sensor.shelly3mpro_total_active_power"
+S = "sensor.shelly_3em_pro_leistung"
 V = "sensor.smart_meter_electric_consumption_w"
 I1 = "number.hm1500_limit_nonpersistent_relative"
 I2 = "number.hms1600_a_limit_nonpersistent_relative"

@@ -1,6 +1,6 @@
 # =============================================================================
 #  OpenDTU  ·  Battery-first / zero-export EMS      (Home Assistant 2026.9)
-#  version 1.9.0  ·  2026-10-11  ·  see CHANGELOG.md
+#  version 1.9.1  ·  2026-12-31  ·  see CHANGELOG.md
 # -----------------------------------------------------------------------------
 #  Drop-in replacement for the automation
 #  "OpenDTU: Battery-First Aggressive EMS (Math-Based)".
@@ -65,7 +65,7 @@
 # 1) ENTITY IDS  -  EDIT HERE ONLY
 # -----------------------------------------------------------------------------
 #  Grid meter (both measure the same grid point):
-#     PRIMARY   sensor.shelly3mpro_total_active_power
+#     PRIMARY   sensor.shelly_3em_pro_leistung
 #     BACKUP    sensor.smart_meter_electric_consumption_w   (Victron smart meter)
 #     positive = import from the grid.
 #  Both are read every cycle. If the primary dies or freezes the backup is used
@@ -367,13 +367,13 @@ template:
         state_class: measurement
         icon: mdi:transmission-tower
         availability: >-
-          {%- set s = 'sensor.shelly3mpro_total_active_power' -%}
+          {%- set s = 'sensor.shelly_3em_pro_leistung' -%}
           {%- set v = 'sensor.smart_meter_electric_consumption_w' -%}
           {{- (has_value(s) and (now() - states[s].last_updated).total_seconds() < 300)
               or (has_value(v) and (now() - states[v].last_updated).total_seconds() < 300) -}}
         attributes:
           source: >-
-            {%- set s = 'sensor.shelly3mpro_total_active_power' -%}
+            {%- set s = 'sensor.shelly_3em_pro_leistung' -%}
             {%- set v = 'sensor.smart_meter_electric_consumption_w' -%}
             {%- set tol = states('input_number.ems_meter_tolerance') | float(100) -%}
             {%- set s_ok = has_value(s) and (now() - states[s].last_updated).total_seconds() < 300 -%}
@@ -383,10 +383,10 @@ template:
             {%- elif s_ok -%}shelly
             {%- elif v_ok -%}victron
             {%- else -%}none{%- endif -%}
-          shelly: "{{ states('sensor.shelly3mpro_total_active_power') }}"
+          shelly: "{{ states('sensor.shelly_3em_pro_leistung') }}"
           victron: "{{ states('sensor.smart_meter_electric_consumption_w') }}"
         state: >-
-          {%- set s = 'sensor.shelly3mpro_total_active_power' -%}
+          {%- set s = 'sensor.shelly_3em_pro_leistung' -%}
           {%- set v = 'sensor.smart_meter_electric_consumption_w' -%}
           {%- set tol = states('input_number.ems_meter_tolerance') | float(100) -%}
           {%- set s_ok = has_value(s) and (now() - states[s].last_updated).total_seconds() < 300 -%}
@@ -942,11 +942,11 @@ automation:
         event: start
       # react the moment the grid leaves the +/- band (no 20 s polling)
       - trigger: numeric_state
-        entity_id: sensor.shelly3mpro_total_active_power
+        entity_id: sensor.shelly_3em_pro_leistung
         below: -30
         for: "00:00:05"
       - trigger: numeric_state
-        entity_id: sensor.shelly3mpro_total_active_power
+        entity_id: sensor.shelly_3em_pro_leistung
         above: 60
         for: "00:00:05"
       - trigger: numeric_state
