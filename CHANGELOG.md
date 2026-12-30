@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.9.2] - 2026-12-31
+
+### Fixed
+
+- **`input_boolean.ems_automatic` now keeps its state across Home Assistant restarts.**
+  The switch had `initial: true`, which sets automatic mode on at every start and
+  overrides the restored state - a manual override (switch off) was lost on every
+  restart. Without `initial` Home Assistant restores the state the switch had before
+  the restart: on stays on, off stays off. A fresh install still gets automatic mode
+  on its first start from `script.ems_set_defaults`. `input_boolean.ems_enabled` is
+  unchanged.
+
 ## [1.9.1] - 2026-12-31
 
 ### Fixed

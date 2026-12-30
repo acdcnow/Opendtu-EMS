@@ -1,6 +1,6 @@
 # =============================================================================
 #  OpenDTU  ·  Battery-first / zero-export EMS      (Home Assistant 2026.9)
-#  version 1.9.1  ·  2026-12-31  ·  see CHANGELOG.md
+#  version 1.9.2  ·  2026-12-31  ·  see CHANGELOG.md
 # -----------------------------------------------------------------------------
 #  Drop-in replacement for the automation
 #  "OpenDTU: Battery-First Aggressive EMS (Math-Based)".
@@ -117,10 +117,12 @@ input_boolean:
   # charge-allowance learning is frozen and the watchdog stands down.
   # A switch instead of the old "-1" sentinel, so the manual percentage is a
   # plain 0..100 value (0 = inverters off).
+  # No "initial": Home Assistant restores the state from before the restart, so
+  # a manual override stays off across a restart; a fresh install gets automatic
+  # mode from script.ems_set_defaults on its first start.
   ems_automatic:
     name: EMS automatic mode
     icon: mdi:auto-mode
-    initial: true
   ems_simulate_battery_loss:
     name: EMS test - simulate battery loss
     icon: mdi:battery-off-outline

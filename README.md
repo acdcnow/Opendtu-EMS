@@ -429,6 +429,10 @@ tuning and the learned charge allowance on *every* Home Assistant restart. Inste
 4. `script.ems_set_defaults` can be run at any time (Developer tools → Actions) to put the whole
    helper set back to the documented defaults.
 
+The same applies to `input_boolean.ems_automatic`: it has no `initial` either, so it restores
+the state it had before a restart - a manual override (off) stays off, automatic mode (on)
+stays on. Only the first start sets it on, through `script.ems_set_defaults`.
+
 ## Day-to-day use
 
 After the installation there is nothing to do the loop runs by itself. The entities worth

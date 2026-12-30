@@ -46,6 +46,9 @@ learned charge allowance survive. The "Default" column is what you should see af
 start, not something Home Assistant sets by itself. See
 [README § Settings](../README.md#settings-what-every-value-does).
 
+`input_boolean.ems_automatic` also has no `initial` value: it restores the state it had before
+a restart, so manual override (off) stays off and automatic mode (on) stays on.
+
 ### Switches
 
 | Helper | Default | Meaning |
